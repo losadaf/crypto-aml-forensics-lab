@@ -1,74 +1,73 @@
 # Crypto AML Forensics Lab
 
-**On-chain analysis case studies applying KYT frameworks to public blockchain data.**
+> **On-Chain Transaction Monitoring (KYT), OSINT Tracing & Risk-Based Approach (RBA) Case Studies**
 
-[![Status](https://img.shields.io/badge/status-active-brightgreen)](#case-index)
-[![Method](https://img.shields.io/badge/method-OSINT%20%2F%20KYT-darkred)](#methodology-note)
+![Status](https://img.shields.io/badge/Status-Active%20Lab-blue)
+![Domain](https://img.shields.io/badge/Domain-AML%2FCFT%20%7C%20KYT%20%7C%20On--Chain%20OSINT-lightgrey)
+![Frameworks](https://img.shields.io/badge/Frameworks-FATF%20%7C%20SEPBLAC%20%7C%20MiCA%20%7C%20TFR-green)
 
 ---
 
-## Methodology note
+> [!NOTE]
+> **Methodological & Legal Disclaimer:** All investigations in this repository are conducted exclusively using **publicly available blockchain data (OSINT)**, open-source block explorers, and public sanctions lists (OFAC, EU). The methodologies mirror institutional KYT frameworks (e.g., Chainalysis, Elliptic, TRM Labs) for educational and portfolio demonstration purposes. Nothing herein constitutes legal advice or an official law enforcement filing.
 
-> [!IMPORTANT]
-> All analyses in this repository are based **exclusively on public on-chain data (OSINT)**
-> and open-source intelligence. No proprietary datasets, no client information, no
-> non-public data of any kind. Standard KYT (Know Your Transaction) frameworks are applied
-> as published by commercial analytics providers and FATF guidance.
+---
 
-This is a **methodological laboratory**, not a production investigation service. Cases
-document technique and reasoning, not conclusions about identified persons.
+## 🎯 Purpose & Value Proposition
 
-<!-- TODO: Insertar análisis regulatorio del marco KYT y su base normativa -->
+Crypto-Asset Service Providers (CASPs) and FinTechs face strict **AML/CFT** obligations under **Regulation (EU) 2023/1113 (Travel Rule)** and national supervisory frameworks such as **SEPBLAC (Spain)**. Effective Financial Crime Compliance requires bridging regulatory criteria with technical on-chain literacy.
 
-### Framework applied
+This lab documents:
+
+- **KYT Alert Triage:** How to investigate flagged transactions, trace multi-hop exposure, and separate true illicit typology from false positives.
+- **Risk-Based Approach (RBA):** Practical application of direct vs. indirect exposure scoring (sanctioned entities, mixers, cross-chain bridges, and darknet markets).
+- **Audit-Ready Reporting:** Standardized forensic templates designed for **MLRO** review and **Suspicious Transaction Report (STR)** decision-making.
+
+---
+
+## 🧭 Forensic Investigation Workflow
 
 ```mermaid
 flowchart LR
-    A[Public<br/>on-chain data] --> B[Entity<br/>clustering]
-    B --> C[Flow<br/>tracing]
-    C --> D[Risk<br/>indicators]
-    D --> E[KYT<br/>assessment]
-    E --> F[Report]
-    F -.-> G[Public<br/>sources only]
+    A["1. Trigger / Alert\n(KYT Threshold / Unhosted Wallet)"] --> B["2. OSINT Data Gathering\n(Block Explorers & Sanctions Lists)"]
+    B --> C["3. Typology & Hop Analysis\n(Peel Chains, Mixers, Bridges)"]
+    C --> D{"4. RBA Risk Scoring\n(Direct vs. Indirect Exposure)"}
+    D -->|Low / False Positive| E["Document Rationale & Close"]
+    D -->|High / Severe Risk| F["Escalate to MLRO\n(EDD / Freeze / STR Filing)"]
 ```
 
-| Framework | Vendor / body | Applied to |
-|---|---|---|
-| <!-- TODO --> | Chainalysis | <!-- TODO --> |
-| <!-- TODO --> | Elliptic | <!-- TODO --> |
-| <!-- TODO --> | TRM Labs | <!-- TODO --> |
-| FATF guidance | FATF | <!-- TODO --> |
+---
 
-<!-- TODO: Insertar metodología detallada en methodology/rba-kyt-framework.md -->
+## 🧰 OSINT & Analytical Toolkit
 
-## Case index
+| Directory / File | Description | Status |
+| :--- | :--- | :--- |
+| `methodology/rba-kyt-framework.md` | Risk scoring matrix, hop-distance decay rules, and typology definitions. | 🟡 Pending |
+| `templates/forensic-report-template.md` | Standardized, audit-ready KYT investigation report template. | 🟡 Pending |
+| `reports/case-01-osint-trace/` | Case 01: Multi-hop OSINT trace of mixer/bridge obfuscation and exposure scoring. | 🟡 Pending |
 
-| # | Case | Focus | Chain | Status |
-|---|---|---|---|---|
-| 01 | [OSINT trace](reports/case-01-osint-trace/) | <!-- TODO --> | <!-- TODO --> | <!-- TODO --> |
+---
 
-<!-- TODO: Insertar nuevos casos conforme se documenten -->
+## 📚 Regulatory Anchors
 
-## Repository layout
+- **Regulation (EU) 2023/1113** — Transfer of Funds / Travel Rule
+- **Regulation (EU) 2023/1114 (MiCA)** — CASP obligations
+- **Law 10/2010** (Spain) — AML/CFT prevention
+- **FATF Recommendations** — RBA and virtual asset guidance
 
-```
-crypto-aml-forensics-lab/
-├── methodology/
-│   └── rba-kyt-framework.md
-├── reports/
-│   └── case-01-osint-trace/
-│       └── assets/
-└── templates/
-    └── forensic-report-template.md
-```
+<!-- TODO: Insertar análisis regulatorio de los anclajes normativos -->
 
-## Ethical boundaries
+---
+
+## ⚠️ Ethical Boundaries
 
 > [!WARNING]
-> No case will identify natural persons. Addresses are pseudonymous; attribution to
-> individuals requires legal process that this laboratory does not have and does not seek.
-> Any naming of sanctioned entities follows official public listings only.
+> No case identifies natural persons. Addresses remain pseudonymous: attribution to
+> individuals requires legal process that this laboratory neither has nor seeks. Any
+> reference to sanctioned entities follows official public listings only.
 
-## License
+---
 
-<!-- TODO: Decidir licencia (MIT / Apache 2.0 / propietaria) -->
+## 📬 Contact
+
+**Federico Losada Facente** — [LinkedIn](https://linkedin.com/in/losadafacentef) · [GitHub](https://github.com/losadaf)
