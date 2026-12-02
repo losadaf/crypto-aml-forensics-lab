@@ -43,7 +43,7 @@ flowchart LR
 | Directory / File | Description | Status |
 | :--- | :--- | :--- |
 | [`methodology/rba-kyt-framework.md`](methodology/rba-kyt-framework.md) | Risk scoring matrix, hop-distance decay rules, and typology definitions. | 🟢 Complete |
-| `templates/forensic-report-template.md` | Standardized, audit-ready KYT investigation report template. | 🟡 Pending |
+| [`templates/forensic-report-template.md`](templates/forensic-report-template.md) | Standardized, audit-ready KYT investigation report template. | 🟢 Complete |
 | `reports/case-01-osint-trace/` | Case 01: Multi-hop OSINT trace of mixer/bridge obfuscation and exposure scoring. | 🟡 Pending |
 
 ---
