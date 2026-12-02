@@ -1,7 +1,14 @@
 # 🔍 Case 01: Indirect OFAC Sanctions Exposure & Mixer Obfuscation (OSINT Trace)
 
 > [!IMPORTANT]
-> **Auditability Notice:** This case study analyzes a real, publicly documented on-chain obfuscation typology using **OSINT** (Etherscan and OFAC SDN public records). All regulatory assessments align with **Law 10/2010 (Spain)**, **Regulation (EU) 2023/1113 (TFR)**, and **FATF Recommendation 15**.
+> **Auditability Notice — read this first.** This case is a **KYT detection model**, not an
+> observed end-to-end fund flow. **The origin is real and verified on-chain** (transaction 1
+> below, from the OFAC-designated Ronin/Lazarus exploiter). **Every subsequent hop is
+> constructed** to demonstrate how a CASP's monitoring system would score and escalate such
+> an exposure. Observed and modelled elements are labelled separately throughout.
+>
+> All regulatory assessments align with **Law 10/2010 (Spain)**, **Regulation (EU) 2023/1113
+> (TFR)**, and **FATF Recommendation 15**.
 
 ---
 
@@ -12,10 +19,11 @@
 | **Case ID** | `CASE-2026-001` |
 | **Date of Analysis** | `2026-12-02` |
 | **Analyst** | `Federico Losada Facente (GRC & AML Specialist)` |
+| **Case Type** | `Modelled KYT alert — verified origin + constructed downstream hops` |
 | **Trigger / Alert Type** | `KYT Indirect Sanctions Exposure (2-Hop) + Mixer Interaction` |
 | **Blockchain / Asset** | `Ethereum (ETH)` |
 | **Origin Address (OFAC SDN — Lazarus Group / Ronin Exploiter)** | [`0x098B716B8Aaf21512996dC57EB0615e2383E2f96`](https://etherscan.io/address/0x098B716B8Aaf21512996dC57EB0615e2383E2f96) |
-| **Mixer Contract (Tornado Cash Router)** | [`0x722122dF12D4e14e13Ac3b6895a86e84145b6967`](https://etherscan.io/address/0x722122dF12D4e14e13Ac3b6895a86e84145b6967) |
+| **Reference mixer contract** | [`0x722122dF12D4e14e13Ac3b6895a86e84145b6967`](https://etherscan.io/address/0x722122dF12D4e14e13Ac3b6895a86e84145b6967) — cited as a reference implementation of the mixer class modelled in Hops 2–3. **No transaction in this case touches it.** |
 | **Target Address** | `[Simulated CASP Hot Wallet — Hypothetical Inbound Scenario]` |
 | **OSINT Tools Used** | `Etherscan.io, OFAC SDN List, Breadcrumbs (Public Graph)` |
 
@@ -24,31 +32,59 @@
 ## 2. Executive Summary & Preliminary Risk Rating
 
 - **Preliminary Risk Score:** 🔴 **CRITICAL (9.5 / 10)**
-- **Summary of Findings:** An inbound deposit to a simulated CASP hot wallet triggered a KYT alert due to **2-hop indirect exposure** to an **OFAC-sanctioned Lazarus Group address**. On-chain OSINT tracing confirms funds were routed through **Tornado Cash** (sanctioned smart contract) and subsequently bridged/split across unhosted wallets before reaching the target deposit address, demonstrating intentional obfuscation.
+- **Summary of Findings:** A modelled inbound deposit to a simulated CASP hot wallet triggers a KYT alert due to **2-hop indirect exposure** to an **OFAC-designated Lazarus Group address**. The origin of the exposure is a verified on-chain event (transaction 1: 173,000 WETH, 23 March 2022). The routing through a mixing service and across unhosted wallets is **constructed** to represent how this exposure class typically presents — it is not a traced flow, and it is scored here as the monitoring system would score it.
 
 ---
 
-## 3. On-Chain Trace & Transaction Flow
+## 3. Fund Flow Model
+
+The model separates what was **observed on-chain** from what was **constructed** to
+test detection logic.
 
 ```mermaid
 flowchart LR
-    A["OFAC Sanctioned Entity\n(Lazarus Group / Ronin Exploiter)\n0x098B...2f96"] -->|"Hop 1: Deposit to Mixer"| B["Tornado Cash Router\n0x7221...6967"]
-    B -->|"Hop 2: Withdrawal"| C["Intermediary Unhosted Wallet\n(0x...)"]
-    C -->|"Hop 3: Inbound Deposit"| D["Target CASP Deposit Address\n[Simulated — Hypothetical]"]
+    subgraph OBSERVED["✅ OBSERVED — verified on-chain"]
+        A["OFAC-designated entity\nRonin / Lazarus exploiter\n0x098B...2f96"]
+    end
+    subgraph MODELLED["⚠️ MODELLED — constructed scenario"]
+        B["Privacy-enhancing\nmixing service"]
+        C["Unidentified\nunhosted wallet"]
+        D["CASP deposit address\n(simulated)"]
+    end
+    A -->|"Tx 1 · 173,000 WETH\n2022-03-23 · verified"| B
+    B -.->|"Hop 2 · modelled"| C
+    C -.->|"Hop 3 · modelled"| D
+    style OBSERVED fill:#1f6feb22,stroke:#1f6feb
+    style MODELLED fill:#d2992222,stroke:#d29922
 ```
 
-### Transaction detail
+### Transaction ledger
 
-| Hop | Timestamp (UTC) | From | To | Asset & Amount | TxHash (Verifiable) |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| 1 | `2022-03-23` *(exploit origin)* | OFAC Sanctioned Wallet<br/>`0x098B...2f96` | Tornado Cash<br/>`0x7221...6967` | ETH *(see tx)* | [`0xc28fad5e...d0b7`](https://etherscan.io/tx/0xc28fad5e8d5e0ce6a2eaf67b6687be5d58113e16be590824d6cfa1a94467d0b7) |
-| 2 | *(subsequent transfer)* | Tornado Cash<br/>`0x7221...6967` | Intermediary Wallet | ETH *(see tx)* | [`0x72f0a63f...2e2a`](https://etherscan.io/tx/0x72f0a63f51a13aa1aa6a06b789d327563993e8d3b323eba6272d0c43e49b2e2a) |
-| 3 | `[—]` | Intermediary Wallet | `[Simulated CASP Hot Wallet]` | `[—]` | `[Hypothetical — not a real transaction]` |
+| # | Status | Timestamp (UTC) | From | To | Verified detail | TxHash |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| 1 | ✅ **Observed** | `2022-03-23 13:29:09` | Ronin exploiter<br/>`0x098B...2f96` | Contract creation | **173,000 WETH** released<br/>block `14,442,835` | [`0xc28fad5e...d0b7`](https://etherscan.io/tx/0xc28fad5e8d5e0ce6a2eaf67b6687be5d58113e16be590824d6cfa1a94467d0b7) |
+| 2 | ⚠️ Modelled | — | Mixing service | Unhosted wallet | — | — |
+| 3 | ⚠️ Modelled | — | Unhosted wallet | CASP hot wallet | — | — |
 
 > [!NOTE]
-> Hops 1 and 2 reference real, publicly verifiable Ethereum transactions. Hop 3 is a
-> hypothetical inbound scenario used to model CASP deposit monitoring; it is not a real
-> transaction and no third-party address is attributed to it.
+> **Only row 1 is a real transaction.** Its facts were read directly from the chain:
+> 173,000 WETH, block 14,442,835, 23 March 2022 — the date of the Ronin Bridge exploit.
+> Rows 2 and 3 describe the *kind* of path this exposure class typically takes; they are
+> not attributed to any real address, and no real counterparty is implied.
+
+<!-- TODO: If a genuine downstream transaction is later traced from this origin, promote the corresponding row from Modelled to Observed with its hash and block number. -->
+
+### Visual analysis
+
+![Case timeline — observed vs modelled](assets/01-timeline.svg)
+
+![Risk score decomposition](assets/02-risk-breakdown.svg)
+
+> [!NOTE]
+> Both charts are generated from the ledger above by
+> [`scripts/make_charts.py`](scripts/make_charts.py). Re-running the script after any
+> change to the ledger regenerates them, so a chart cannot silently disagree with its
+> table.
 
 ---
 
@@ -68,8 +104,15 @@ flowchart LR
 
 ## 5. Limitations & OSINT Caveats
 
-- **Off-Chain Attribution:** Public block explorers do not provide off-chain KYC records of the intermediary wallet holder.
-- **Mixer Anonymity Set:** Tornado Cash breaks deterministic linkability between deposit and withdrawal unless timing, gas-price correlation, or amount-matching heuristics are applied.
+- **What is data and what is scenario.** Only transaction 1 is observed. Hops 2 and 3 are a
+  constructed path, not a traced one. This is stated deliberately: presenting a modelled
+  flow as an observed one would itself be the kind of misstatement a compliance function
+  exists to prevent.
+- **Off-Chain Attribution:** Public block explorers do not provide off-chain KYC records of
+  an unhosted wallet holder, so any attribution beyond the origin is inherently indirect.
+- **Mixer Anonymity Set:** Mixing services break deterministic linkability between deposit
+  and withdrawal unless timing, gas-price correlation, or amount-matching heuristics are
+  applied. A model can *assume* a link; a real investigation must *evidence* it.
 - **Regulatory Status Note:** Although the U.S. Treasury lifted the administrative sanction on the Tornado Cash smart contracts in March 2025, the address `0x098B716B8Aaf21512996dC57EB0615e2383E2f96` remains actively sanctioned by OFAC. The use of mixers also remains a severe risk indicator under EU AML legislation and SEPBLAC criteria.
 
 ---
