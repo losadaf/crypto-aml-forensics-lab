@@ -45,7 +45,16 @@ flowchart LR
 
 ---
 
-## 4. Exposure Assessment
+## 4. Regulatory & Typology Assessment
+
+- **Applicable Frameworks:** `[e.g., Law 10/2010 Art. 18, Reg. (EU) 2023/1113, FATF Rec. 15]`
+- **Identified Red Flags:**
+  - [ ] Direct/Indirect interaction with OFAC/EU sanctioned entity
+  - [ ] Rapid cross-chain bridging or mixer usage
+  - [ ] Peel-chain / structuring behavior
+  - [ ] Unverified self-hosted wallet (> EUR 1,000)
+
+### Exposure scoring
 
 | Dimension | Assessment | Evidence pointer |
 | :--- | :--- | :--- |
@@ -57,9 +66,7 @@ flowchart LR
 
 <!-- TODO: Insertar tabla de cálculo con porcentajes de exposición -->
 
----
-
-## 5. Investigative Steps Performed
+### Investigative steps performed
 
 | # | Step | Tool / Source | Outcome |
 | :--- | :--- | :--- | :--- |
@@ -69,39 +76,24 @@ flowchart LR
 
 ---
 
-## 6. False Positive Consideration
+## 5. Limitations & OSINT Caveats
 
-<!-- TODO: Insertar análisis de las 3 reglas de descarte (dusting, pool mixing, verified counterparty) -->
-
-> [!NOTE]
-> A case closed as false positive must state **which** rule applies and **what evidence**
-> supports it. "No se encontró nada" is not a closing rationale.
-
----
-
-## 7. Limitations
-
-- Data sources used and their coverage
-- Cross-chain or L2 blind spots
-- Attribution confidence level
+State any attribution gaps (e.g., lack of off-chain VASP KYC records, reliance on public block explorer labels).
 
 <!-- TODO: Insertar limitaciones específicas del caso -->
 
 ---
 
-## 8. Recommended Action
+## 6. MLRO Decision & Next Steps
 
-| Option | Criteria met | Selected |
-| :--- | :--- | :--- |
-| **Close — false positive** | §6 rule satisfied | `[ ]` |
-| **Monitor** | Low / medium exposure | `[ ]` |
-| **EDD — enhanced due diligence** | Indirect or unverified exposure | `[ ]` |
-| **Escalate to MLRO** | High / critical exposure | `[ ]` |
-| **STR / Comunicación por Indicio** | Suspicion of illicit origin | `[ ]` |
+- **Recommended Action:** `[ ] Close (False Positive)` | `[ ] Request EDD / SoF` | `[ ] Freeze & File STR (SEPBLAC)`
+- **Reviewer Sign-Off:** Pending MLRO Review
 
----
+> [!NOTE]
+> A case closed as false positive must state **which** rule applies and **what evidence**
+> supports it. "No se encontró nada" is not a closing rationale.
 
-## 9. Approval & Sign-Off
+### Sign-off
 
 | Role | Name | Date | Signature |
 | :--- | :--- | :--- | :--- |
@@ -110,7 +102,7 @@ flowchart LR
 
 ---
 
-## 10. References
+## 7. References
 
 <!-- TODO: Insertar referencias públicas consultadas -->
 
