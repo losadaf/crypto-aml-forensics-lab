@@ -38,9 +38,10 @@ flowchart LR
 
 ### Transaction detail
 
-| # | TxHash | From | To | Amount | Asset | Timestamp | Observation |
-| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| 1 | `[0x...]` | `[0x...]` | `[0x...]` | `[—]` | `[ETH/USDT]` | `[YYYY-MM-DD hh:mm UTC]` | `[—]` |
+| Hop | Timestamp (UTC) | From | To | Asset & Amount | TxHash (Verifiable) |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| 1 | `YYYY-MM-DD HH:MM` | `0x...` | `0x...` | `0.00 ETH` | `0x...` |
+| 2 | `YYYY-MM-DD HH:MM` | `0x...` | `0x...` | `0.00 ETH` | `0x...` |
 
 ---
 
