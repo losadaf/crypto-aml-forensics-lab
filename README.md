@@ -5,6 +5,7 @@
 ![Status](https://img.shields.io/badge/Status-Active%20Lab-blue)
 ![Domain](https://img.shields.io/badge/Domain-AML%2FCFT%20%7C%20KYT%20%7C%20On--Chain%20OSINT-lightgrey)
 ![Frameworks](https://img.shields.io/badge/Frameworks-FATF%20%7C%20SEPBLAC%20%7C%20MiCA%20%7C%20TFR-green)
+![License](https://img.shields.io/badge/License-CC%20BY%204.0-lightgrey)
 
 ---
 
@@ -65,6 +66,12 @@ flowchart LR
 > No case identifies natural persons. Addresses remain pseudonymous: attribution to
 > individuals requires legal process that this laboratory neither has nor seeks. Any
 > reference to sanctioned entities follows official public listings only.
+
+---
+
+## 📄 License
+
+[CC BY 4.0](LICENSE) © 2026 Federico Losada Facente — reuse and adapt with attribution.
 
 ---
 
