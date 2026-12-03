@@ -20,6 +20,7 @@
 | **Date of Analysis** | `2026-12-02` |
 | **Analyst** | `Federico Losada Facente (GRC & AML Specialist)` |
 | **Case Type** | `Modelled KYT alert — verified origin + constructed downstream hops` |
+| **Exposure Direction** | `Indirect (2-hop) to the CASP — the origin transaction is direct from the OFAC-designated address` |
 | **Trigger / Alert Type** | `KYT Indirect Sanctions Exposure (2-Hop) + Mixer Interaction` |
 | **Blockchain / Asset** | `Ethereum (ETH)` |
 | **Origin Address (OFAC SDN — Lazarus Group / Ronin Exploiter)** | [`0x098B716B8Aaf21512996dC57EB0615e2383E2f96`](https://etherscan.io/address/0x098B716B8Aaf21512996dC57EB0615e2383E2f96) |
@@ -104,6 +105,11 @@ flowchart LR
 
 ## 5. Limitations & OSINT Caveats
 
+- **"Direct" vs "indirect" is not a contradiction.** The exposure **to the CASP is
+  indirect (2-hop)**; the **origin transaction is direct** from the OFAC-designated
+  address. The score component reads *"OFAC-designated entity at origin (Lazarus)"* for
+  that reason: it scores the nature of the origin, not the distance to the reporting
+  institution.
 - **What is data and what is scenario.** Only transaction 1 is observed. Hops 2 and 3 are a
   constructed path, not a traced one. This is stated deliberately: presenting a modelled
   flow as an observed one would itself be the kind of misstatement a compliance function
@@ -129,7 +135,6 @@ flowchart LR
 - [Etherscan — Origin address (OFAC SDN)](https://etherscan.io/address/0x098B716B8Aaf21512996dC57EB0615e2383E2f96)
 - [Etherscan — Tornado Cash Router](https://etherscan.io/address/0x722122dF12D4e14e13Ac3b6895a86e84145b6967)
 - [Etherscan — Tx 1 (exploit origin, 2022-03-23)](https://etherscan.io/tx/0xc28fad5e8d5e0ce6a2eaf67b6687be5d58113e16be590824d6cfa1a94467d0b7)
-- [Etherscan — Tx 2 (subsequent transfer)](https://etherscan.io/tx/0x72f0a63f51a13aa1aa6a06b789d327563993e8d3b323eba6272d0c43e49b2e2a)
 - [OFAC SDN List](https://sanctionssearch.ofac.treas.gov/)
 
 ---

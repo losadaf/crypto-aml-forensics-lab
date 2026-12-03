@@ -83,7 +83,7 @@ def timeline():
 def risk_breakdown():
     """Horizontal bars decomposing the CRITICAL 9.5/10 score."""
     components = [
-        ("Direct exposure to OFAC-designated entity", 3.5, BLUE),
+        ("OFAC-designated entity at origin (Lazarus)", 3.5, BLUE),
         ("Interaction with privacy-enhancing mixer", 2.5, RED),
         ("Unhosted / unverified counterparty (>EUR 1,000)", 1.5, AMBER),
         ("Material transfer volume", 1.0, AMBER),
@@ -101,9 +101,16 @@ def risk_breakdown():
 
     ax.set_xlim(0, 10.6)
     ax.set_xlabel("Contribution to composite score (points out of 10)")
-    ax.axvline(9.5, color=RED, ls="--", lw=1.2)
-    ax.text(9.55, -0.75, "composite 9.5 / 10", color=RED, fontsize=9,
-            fontweight="bold", ha="left")
+    ax.axvline(9.5, color=RED, ls="--", lw=1.2, zorder=1)
+    ax.annotate("composite 9.5 / 10", xy=(9.5, len(labels) - 0.55),
+                xytext=(8.55, len(labels) - 0.30),
+                color=RED, fontsize=9.5, fontweight="bold",
+                ha="right", va="center",
+                bbox=dict(boxstyle="round,pad=0.28", fc="white", ec=RED, lw=1.0),
+                arrowprops=dict(arrowstyle="-", color=RED, lw=1.0),
+                zorder=6)
+    # margen superior para que la etiqueta no toque el borde
+    ax.set_ylim(-0.7, len(labels) - 0.10)
     for s in ("top", "right"):
         ax.spines[s].set_visible(False)
     ax.spines["left"].set_color(GREY)
