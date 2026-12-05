@@ -16,13 +16,21 @@
 
 ## 🎯 Purpose & Value Proposition
 
-Crypto-Asset Service Providers (CASPs) and FinTechs face strict **AML/CFT** obligations under **Regulation (EU) 2023/1113 (Travel Rule)** and national supervisory frameworks such as **SEPBLAC (Spain)**. Effective Financial Crime Compliance requires bridging regulatory criteria with technical on-chain literacy.
+A CASP that cannot read what is on the chain cannot defend itself from what it is
+not seeing. Under **Regulation (EU) 2023/1113 (Travel Rule)** and national frameworks
+such as **SEPBLAC (Spain)**, financial crime compliance needs both sides at once: the
+regulatory criterion and the technical literacy to apply it.
 
-This lab documents:
+This lab documents how I work an alert — from the flagged transaction to the decision
+to escalate or close, and the record of why.
 
-- **KYT Alert Triage:** How to investigate flagged transactions, trace multi-hop exposure, and separate true illicit typology from false positives.
-- **Risk-Based Approach (RBA):** Practical application of direct vs. indirect exposure scoring (sanctioned entities, mixers, cross-chain bridges, and darknet markets).
-- **Audit-Ready Reporting:** Standardized forensic templates designed for **MLRO** review and **Suspicious Transaction Report (STR)** decision-making.
+- **Triaging a KYT alert** — how I investigate a flagged transaction, follow the
+  exposure across hops, and separate a real typology from a false positive.
+- **Risk-based approach (RBA)** — scoring direct versus indirect exposure to
+  sanctioned entities, mixers, bridges and darknet markets, and being able to
+  justify the number.
+- **Reporting that holds up** — templates built for MLRO review and for the
+  suspicious transaction report decision, not for the archive.
 
 ---
 
